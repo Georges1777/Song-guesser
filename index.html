@@ -70,11 +70,9 @@ button:focus-visible,.mode:focus-visible{outline:3px solid var(--gold);outline-o
 </head>
 <body>
 
-
 <div class="wrap">
   <h1>SONG<br>GUESSER</h1>
   <p class="tag">Saison 1</p>
-
 
   <!-- RESULT (shown on home after a game) -->
   <section class="card" id="last" hidden>
@@ -84,7 +82,6 @@ button:focus-visible,.mode:focus-visible{outline:3px solid var(--gold);outline-o
     <button class="big" id="share">COPIER MON DÉFI</button>
     <p class="center muted" id="copied" hidden>Copié ! Colle-le dans ton groupe WhatsApp 📲</p>
   </section>
-
 
   <!-- MENU -->
   <section class="card" id="menu">
@@ -96,7 +93,6 @@ button:focus-visible,.mode:focus-visible{outline:3px solid var(--gold);outline-o
     <p class="center muted" id="best0"></p>
   </section>
 
-
   <!-- EMOJI MODE -->
   <section class="card" id="play" hidden>
     <div class="hud"><span>Son <b id="num">1</b>/5</span><span>Score <b id="sc">0</b></span></div>
@@ -106,7 +102,6 @@ button:focus-visible,.mode:focus-visible{outline:3px solid var(--gold);outline-o
     <div class="opts" id="opts"></div>
     <p class="feedback" id="fb"></p>
   </section>
-
 
   <!-- HUM MODE: setup -->
   <section class="card" id="h-setup" hidden>
@@ -123,7 +118,6 @@ button:focus-visible,.mode:focus-visible{outline:3px solid var(--gold);outline-o
     <button class="small" id="home2">← Menu</button>
   </section>
 
-
   <!-- HUM MODE: pass the phone -->
   <section class="card" id="h-pass" hidden>
     <div class="hud"><span>Manche <b id="h-num">1</b>/<b id="h-tot">5</b></span><span></span></div>
@@ -132,7 +126,6 @@ button:focus-visible,.mode:focus-visible{outline:3px solid var(--gold);outline-o
     <p class="center muted">Les autres, ne regardez pas l'écran ! 🙈</p>
     <button class="big gold" id="h-reveal">VOIR MON SON</button>
   </section>
-
 
   <!-- HUM MODE: secret + timer -->
   <section class="card" id="h-hum" hidden>
@@ -149,7 +142,6 @@ button:focus-visible,.mode:focus-visible{outline:3px solid var(--gold);outline-o
     </div>
   </section>
 
-
   <!-- HUM MODE: scores -->
   <section class="card" id="h-end" hidden>
     <p class="center muted">Classement final</p>
@@ -159,7 +151,6 @@ button:focus-visible,.mode:focus-visible{outline:3px solid var(--gold);outline-o
     <button class="small" id="home3">← Menu</button>
   </section>
 </div>
-
 
 <script>
 const SONGS=[
@@ -185,13 +176,11 @@ function show(id){SCREENS.forEach(s=>$(s).hidden=s!==id);if(id!=="menu")$("last"
 function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
-
 /* ---------- Emoji mode ---------- */
 let order=[],i=0,score=0,t0=0,raf=0,locked=false;
 function getBest(){try{return +localStorage.getItem("sg-best")||0}catch(e){return 0}}
 function setBest(v){try{localStorage.setItem("sg-best",v)}catch(e){}}
 function showBest(){const b=getBest();const s=b?`Ton record en mode Emojis : ${b} pts`:"";$("best0").textContent=s;}
-
 
 function start(){order=shuffle(SONGS).slice(0,5);i=0;score=0;$("sc").textContent=0;$("copied").hidden=true;show("play");next()}
 function next(){
@@ -229,7 +218,6 @@ $("share").onclick=()=>{
   if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done).catch(()=>{$("copied").textContent=txt;done()});
   else{$("copied").textContent=txt;done()}
 };
-
 
 /* ---------- Hum mode ---------- */
 let players=[],pts={},hOrder=[],hRound=0,hTimer=0;
@@ -285,7 +273,6 @@ function endHum(){
   show("h-end")
 }
 
-
 /* ---------- wiring ---------- */
 $("m-emoji").onclick=start;
 $("m-hum").onclick=setupHum;$("addp").onclick=()=>addRow("");$("h-go").onclick=startHum;
@@ -293,7 +280,6 @@ $("h-reveal").onclick=reveal;$("h-start").onclick=startHumming;$("h-again").oncl
 ["home2","home3"].forEach(id=>$(id).onclick=()=>{clearInterval(hTimer);showBest();show("menu")});
 showBest();
 </script>
-
 
 </body>
 </html>
